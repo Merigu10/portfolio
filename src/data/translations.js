@@ -18,13 +18,15 @@ export const t = {
       skills_title: 'CURRENT_STACK.json',
       projects_title: 'Selected Projects',
       view_all: 'VIEW_ALL',
-      view_github: 'View on GitHub'
+      view_github: 'View on GitHub',
+      private_code: 'Private code'
     },
     projects: {
       title: 'Projects',
       subtitle: 'Architecture, data contracts, and software that works in production. No demo-only code.',
       interesting_detail: 'INTERESTING_DETAIL',
       source_code: 'Source Code',
+      private_code: 'Private code',
       bottom_note: 'Looking for smaller experiments and prototypes?',
       bottom_link: 'Check out the Labs.'
     },
@@ -86,13 +88,15 @@ export const t = {
       skills_title: 'STACK_ACTUAL.json',
       projects_title: 'Proyectos Destacados',
       view_all: 'VER_TODOS',
-      view_github: 'Ver en GitHub'
+      view_github: 'Ver en GitHub',
+      private_code: 'Código privado'
     },
     projects: {
       title: 'Proyectos',
       subtitle: 'Arquitectura, contratos de datos y software que funciona en producción. Nada de código exclusivo de demos.',
       interesting_detail: 'DETALLE_INTERESANTE',
       source_code: 'Código Fuente',
+      private_code: 'Código privado',
       bottom_note: '¿Buscas experimentos más pequeños o prototipos?',
       bottom_link: 'Echa un vistazo a los Labs.'
     },

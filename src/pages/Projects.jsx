@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Lock } from 'lucide-react'
 import { Github } from '../components/ui/Icons'
 import { projects } from '../data/projects'
 import { useLanguage } from '../context/LanguageContext'
@@ -99,9 +100,15 @@ export default function Projects() {
 
                     {/* Actions */}
                     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                        <Github size={18} /> {text.source_code}
-                      </a>
+                      {project.github ? (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                          <Github size={18} /> {text.source_code}
+                        </a>
+                      ) : (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.85rem', fontWeight: 600, padding: '0.75rem 0' }}>
+                          <Lock size={16} /> {text.private_code}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </motion.article>

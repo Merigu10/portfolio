@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Mail, ChevronDown } from 'lucide-react'
+import { ArrowRight, Mail, ChevronDown, Lock } from 'lucide-react'
 import { Github, Linkedin } from '../components/ui/Icons'
 import { projects } from '../data/projects'
 import { useLanguage } from '../context/LanguageContext'
@@ -229,10 +229,16 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <a href={project.github} target="_blank" rel="noopener noreferrer"
-                    className="btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
-                    <Github size={16} /> {text.view_github}
-                  </a>
+                  {project.github ? (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer"
+                      className="btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
+                      <Github size={16} /> {text.view_github}
+                    </a>
+                  ) : (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.85rem', fontWeight: 600, padding: '0.75rem 0' }}>
+                      <Lock size={16} /> {text.private_code}
+                    </span>
+                  )}
                 </motion.div>
               )
             })}
