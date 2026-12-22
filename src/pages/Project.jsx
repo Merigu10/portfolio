@@ -27,7 +27,6 @@ export default function Project() {
         <div className="wrap">
           <h1>{p.name}</h1>
           <div className="case-intro">
-            <p className="for">{text.forWho} {p.forWho[language]}</p>
             <p>{p.summary[language]}</p>
           </div>
           <Shot name={p.cover} alt={p.coverAlt[language]} eager />
@@ -47,7 +46,7 @@ export default function Project() {
         <section className="inside">
           <div>
             <h2>{text.how}</h2>
-            {p.how[language].map((line) => <p key={line}>{line}</p>)}
+            <ul>{p.how[language].map((line) => <li key={line}>{line}</li>)}</ul>
             <h3>{text.stack}</h3>
             <p>{p.stack}</p>
             <p className="small">{text.privateCode} {p.note ? p.note[language] : text.sample}</p>

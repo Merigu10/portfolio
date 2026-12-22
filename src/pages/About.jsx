@@ -8,7 +8,6 @@ export default function About() {
   return (
     <div className="wrap about">
       <h1>{text.aboutTitle}</h1>
-      <div className="about-text">{text.about.map((p) => <p key={p}>{p}</p>)}</div>
 
       <h2>{text.career}</h2>
       <dl>

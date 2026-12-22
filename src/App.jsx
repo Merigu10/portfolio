@@ -40,10 +40,7 @@ function Contact() {
   return (
     <footer className="contact" id="contacto">
       <div className="wrap contact-in">
-        <div>
-          <h2>{text.contactTitle}</h2>
-          <p>{text.contactText}</p>
-        </div>
+        <h2>{text.contactTitle}</h2>
         <div>
           <a className="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <p className="contact-links">

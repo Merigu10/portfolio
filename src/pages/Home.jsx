@@ -26,7 +26,6 @@ export default function Home() {
             <div className="wrap band-in">
               <div className="band-text">
                 <h2>{p.name}</h2>
-                <p className="for">{text.forWho} {p.forWho[language]}</p>
                 <p>{p.summary[language]}</p>
                 <Link className="button" to={`/projects/${p.id}`} aria-label={`${text.openCase}: ${p.name}`}>{text.openCase}</Link>
               </div>
