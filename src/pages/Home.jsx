@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '../language'
 import { EMAIL, others, projects } from '../content'
 import Shot from '../Shot'
+import SkillSphere from '../SkillSphere'
 
 const pick = (value, language) => (typeof value === 'string' ? value : value[language])
 
@@ -38,12 +39,14 @@ export default function Home() {
         ))}
       </div>
 
+      <SkillSphere />
+
       <section className="others wrap">
         <h2>{text.otherTitle}</h2>
         <ul>
           {others.map((o) => (
-            <li key={o.url}>
-              <h3><a href={o.url}>{pick(o.name, language)}</a></h3>
+            <li key={o.es}>
+              <h3>{o.url ? <a href={o.url}>{pick(o.name, language)}</a> : pick(o.name, language)}</h3>
               <p>{o[language]}</p>
             </li>
           ))}

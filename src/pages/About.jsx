@@ -22,9 +22,9 @@ export default function About() {
       <h2>{text.tools}</h2>
       <dl>
         {tools.map(([area, list]) => (
-          <div key={list}>
+          <div key={list.es}>
             <dt>{pick(area, language)}</dt>
-            <dd>{list}</dd>
+            <dd>{list[language]}</dd>
           </div>
         ))}
       </dl>
