@@ -42,8 +42,8 @@ export default function Home() {
         <h2>{text.otherTitle}</h2>
         <ul>
           {others.map((o) => (
-            <li key={o.url}>
-              <h3><a href={o.url}>{pick(o.name, language)}</a></h3>
+            <li key={o.es}>
+              <h3>{o.url ? <a href={o.url}>{pick(o.name, language)}</a> : pick(o.name, language)}</h3>
               <p>{o[language]}</p>
             </li>
           ))}

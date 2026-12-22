@@ -8,7 +8,7 @@ export const ui = {
   es: {
     skip: 'Saltar al contenido', nav: { projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
     switchLang: 'English', heroTitle: 'Ingeniera de software backend',
-    heroText: 'Desarrollo backend y pruebas automatizadas en Roche. Máster en Inteligencia Artificial. En mis proyectos propios trabajo todo el stack, de la arquitectura al despliegue.',
+    heroText: 'Desarrollo backend y pruebas automatizadas en Roche. Máster en Inteligencia Artificial. Trabajo con agentes y skills de Claude Code, y en mis proyectos propios me encargo de todo, de la arquitectura al despliegue.',
     seeProjects: 'Ver proyectos', write: 'Contactar',
     openCase: 'Ver proyecto', otherTitle: 'Otros proyectos', code: 'Ver el código',
     privateCode: 'Repositorio privado.',
@@ -22,7 +22,7 @@ export const ui = {
   en: {
     skip: 'Skip to content', nav: { projects: 'Projects', about: 'About', contact: 'Contact' },
     switchLang: 'Español', heroTitle: 'Backend software engineer',
-    heroText: 'Backend development and automated testing at Roche. Master’s in Artificial Intelligence. My own projects cover the full stack, from architecture to deployment.',
+    heroText: 'Backend development and automated testing at Roche. Master’s in Artificial Intelligence. I work with Claude Code agents and skills, and handle my own projects end to end, from architecture to deployment.',
     seeProjects: 'View projects', write: 'Get in touch',
     openCase: 'View project', otherTitle: 'Other projects', code: 'See the code',
     privateCode: 'Private repository.',
@@ -76,6 +76,7 @@ export const projects = [
 ]
 
 export const others = [
+  { name: { es: 'Coach de Valorant', en: 'Valorant coach' }, es: 'Skill de Claude Code que analiza partidas: graba la pantalla, separa las rondas, detecta las muertes y genera un informe de cada ronda. Python y FFmpeg. Repositorio privado.', en: 'Claude Code skill that analyses matches: it records the screen, splits the rounds, detects deaths and writes a report on each round. Python and FFmpeg. Private repository.' },
   { name: 'EPUB Drop', url: 'https://github.com/Merigu10/epubdrop', es: 'Plugin de KOReader para transferir libros EPUB entre un iPhone y el lector por wifi, mediante código QR. Lua.', en: 'KOReader plugin for transferring EPUB books between an iPhone and the e-reader over Wi-Fi, using a QR code. Lua.' },
   { name: { es: 'Progresión del Alzheimer con grafos', en: 'Alzheimer’s progression with graphs' }, url: 'https://github.com/Merigu10/tfm-gnn-public', es: 'Trabajo de fin de máster. Graph Neural Networks con datos de ADNI: biomarcadores, neuroimagen y datos demográficos. Python y PyTorch Geometric.', en: 'Master’s thesis. Graph Neural Networks on ADNI data: biomarkers, brain imaging and demographics. Python and PyTorch Geometric.' },
   { name: 'micro-anim-kit', url: 'https://github.com/Merigu10/micro-anim-kit', es: 'Librería de microanimaciones para dashboards, sin dependencias. React y TypeScript.', en: 'Micro-animation library for dashboards, no dependencies. React and TypeScript.' },
@@ -88,8 +89,8 @@ export const career = [
 ]
 
 export const tools = [
+  [{ es: 'Agentes y skills de IA', en: 'AI agents and skills' }, { es: 'Diseño de agentes y skills propios en Claude Code para desarrollo, pruebas, revisión y automatización de tareas.', en: 'Custom Claude Code agents and skills for development, testing, review and task automation.' }],
   ['Backend', { es: 'Servicios, APIs y datos. Java, ObjectScript, Node.js y SQL.', en: 'Services, APIs and data. Java, ObjectScript, Node.js and SQL.' }],
   [{ es: 'Pruebas automatizadas', en: 'Automated testing' }, { es: 'Unitarias, de integración y end-to-end. Jest, Cypress y Playwright.', en: 'Unit, integration and end-to-end. Jest, Cypress and Playwright.' }],
-  [{ es: 'Desarrollo con IA', en: 'AI-assisted development' }, { es: 'Claude Code con agentes y skills propios, revisión del código y pruebas.', en: 'Claude Code with custom agents and skills, code review and testing.' }],
   [{ es: 'Machine learning', en: 'Machine learning' }, { es: 'Graph Neural Networks y análisis de datos. Python y PyTorch Geometric.', en: 'Graph Neural Networks and data analysis. Python and PyTorch Geometric.' }],
 ]
