@@ -1,16 +1,13 @@
-# React + Vite
+# Portfolio de Meritxell Guzmán
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web hecha con React y Vite, en español e inglés. Se publica en GitHub Pages.
 
-Currently, two official plugins are available:
+- `src/content.js`: todos los textos y proyectos. Para añadir un proyecto, se copia un bloque de `projects`.
+- `public/capturas/`: capturas en WebP (escritorio a 1800 px de ancho, móvil a 780 px), siempre con datos inventados.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev      # verla en local
+npm run lint
+npm run deploy   # compilar y publicar en GitHub Pages
+```
