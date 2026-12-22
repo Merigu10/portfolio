@@ -98,7 +98,6 @@ dd strong { display: block; }
   .hero { display: grid; grid-template-columns: 10fr 6fr; gap: 4rem; align-items: end; padding-block: 4.5rem 5rem; }
   .hero-side { margin: 0; }
   .band-in { grid-template-columns: minmax(0, 5fr) minmax(0, 11fr); gap: 4rem; align-items: center; }
-  .band-shots { margin-right: -4rem; }
   .others li { grid-template-columns: 5fr 11fr; }
   .figures { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   .inside { grid-template-columns: 1fr 19rem; gap: 6rem; }
@@ -106,6 +105,7 @@ dd strong { display: block; }
   dl > div { grid-template-columns: 5fr 11fr; }
   .contact-in { grid-template-columns: 1fr 1fr; align-items: center; }
 }
+@media (min-width: 88rem) { .band-shots { margin-right: -4rem; } }
 @media (max-width: 30rem) {
   .site-header nav { gap: .3rem 1.1rem; font-size: 1rem; }
 }
