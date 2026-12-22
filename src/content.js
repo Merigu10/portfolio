@@ -82,7 +82,7 @@ export const others = [
 ]
 
 export const career = [
-  { when: { es: 'Desde 2023', en: 'Since 2023' }, what: 'Software Engineer', where: 'Roche', es: 'Desarrollo backend, procesamiento de datos y pruebas automáticas.', en: 'Backend development, data processing and automated testing.' },
+  { when: { es: 'Desde 2022', en: 'Since 2022' }, what: 'Software Engineer', where: 'Roche', es: 'Desarrollo backend, procesamiento de datos y pruebas automáticas.', en: 'Backend development, data processing and automated testing.' },
   { when: { es: '2024 a 2025', en: '2024 to 2025' }, what: { es: 'Máster en Inteligencia Artificial', en: 'Master’s in Artificial Intelligence' }, where: 'Universidad Internacional de Valencia', es: 'Trabajo de fin de máster sobre la progresión del Alzheimer, con un 9.', en: 'Thesis on the progression of Alzheimer’s, graded 9 out of 10.' },
   { when: { es: '2017 a 2021', en: '2017 to 2021' }, what: { es: 'Ingeniería Informática', en: 'Computer Engineering' }, where: 'Universitat Autònoma de Barcelona', es: 'Con un Erasmus en Noruega.', en: 'Including an Erasmus stay in Norway.' },
 ]
