@@ -15,7 +15,7 @@ export const ui = {
     how: 'Arquitectura', stack: 'Tecnologías', next: 'Siguiente proyecto', all: 'Todos los proyectos',
     enlarge: 'Abrir la captura a tamaño completo', sample: 'Las capturas usan datos inventados.',
     aboutTitle: 'Sobre mí',
-    career: 'Experiencia y formación', tools: 'Tecnologías',
+    career: 'Experiencia y formación', tools: 'Especialidades',
     contactTitle: 'Contacto',
     copy: 'Copiar dirección', copied: 'Dirección copiada', notFound: 'Esta página no existe', notFoundText: 'Puede que el enlace sea antiguo. Los proyectos están en la portada.',
   },
@@ -29,7 +29,7 @@ export const ui = {
     how: 'Architecture', stack: 'Technologies', next: 'Next project', all: 'All projects',
     enlarge: 'Open the full-size screenshot', sample: 'Screenshots use invented data. The apps are in Spanish.',
     aboutTitle: 'About me',
-    career: 'Experience and education', tools: 'Technologies',
+    career: 'Experience and education', tools: 'Specialities',
     contactTitle: 'Contact',
     copy: 'Copy address', copied: 'Address copied', notFound: 'This page doesn’t exist', notFoundText: 'The link may be out of date. The projects are on the home page.',
   },
@@ -88,8 +88,8 @@ export const career = [
 ]
 
 export const tools = [
-  ['Backend', 'Java, Spring Boot, ObjectScript, Node.js, SQL'],
-  ['Web', 'TypeScript, React, HTML, CSS'],
-  [{ es: 'Datos e IA', en: 'Data and AI' }, 'Python, Pandas, scikit-learn, PyTorch Geometric'],
-  [{ es: 'Pruebas y despliegue', en: 'Testing and deployment' }, 'Jest, Cypress, Playwright, Docker, GitHub Actions, Cloudflare'],
+  ['Backend', { es: 'Servicios, APIs y datos. Java, ObjectScript, Node.js y SQL.', en: 'Services, APIs and data. Java, ObjectScript, Node.js and SQL.' }],
+  [{ es: 'Pruebas automatizadas', en: 'Automated testing' }, { es: 'Unitarias, de integración y end-to-end. Jest, Cypress y Playwright.', en: 'Unit, integration and end-to-end. Jest, Cypress and Playwright.' }],
+  [{ es: 'Desarrollo con IA', en: 'AI-assisted development' }, { es: 'Claude Code con agentes y skills propios, revisión del código y pruebas.', en: 'Claude Code with custom agents and skills, code review and testing.' }],
+  [{ es: 'Machine learning', en: 'Machine learning' }, { es: 'Graph Neural Networks y análisis de datos. Python y PyTorch Geometric.', en: 'Graph Neural Networks and data analysis. Python and PyTorch Geometric.' }],
 ]
