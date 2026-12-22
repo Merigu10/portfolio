@@ -4,6 +4,8 @@ import { skillAreas } from './skills'
 
 const RAD = Math.PI / 180
 const TILT = 0.16
+const SPIN = -0.28 // giro automático, en radianes por segundo
+const PULL = 4.2 // rapidez del giro hacia un área: tarda unos 2 segundos en asentarse
 const pick = (value, language) => (typeof value === 'string' ? value : value[language])
 
 function direction(lon, lat) {
@@ -37,9 +39,11 @@ const nearest = (from, to) => from + Math.atan2(Math.sin(to - from), Math.cos(to
 export default function SkillSphere() {
   const { language, text } = useLanguage()
   const canvas = useRef(null)
-  const view = useRef({ yaw: 0.25, pitch: TILT, goal: null, drag: null, visible: true })
+  const view = useRef({ yaw: 0.25, pitch: TILT, vy: 0, vp: 0, goal: null, drag: null, visible: true, area: null, paused: false, light: {} })
   const [area, setArea] = useState(null)
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  useEffect(() => { view.current.area = area; view.current.paused = paused }, [area, paused])
 
   useEffect(() => {
     const el = canvas.current
@@ -71,7 +75,7 @@ export default function SkillSphere() {
         }
       }
       for (const a of AREAS) {
-        const dim = area && area !== a.id ? 0.22 : 1
+        const dim = v.light[a.id] ?? 1
         const c = project(a.center)
         ctx.strokeStyle = a.color
         ctx.lineWidth = 1
@@ -102,13 +106,28 @@ export default function SkillSphere() {
     const tick = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000 || 0)
       last = now
-      if (v.goal) {
-        const step = still ? 1 : 1 - Math.exp(-dt * 5)
-        v.yaw += (v.goal.yaw - v.yaw) * step
-        v.pitch += (v.goal.pitch - v.pitch) * step
-      } else if (!v.drag && !paused) {
-        v.yaw -= dt * 0.28
-        v.pitch += (TILT - v.pitch) * dt
+      if (v.goal && still) {
+        v.yaw = v.goal.yaw; v.pitch = v.goal.pitch
+      } else if (v.goal) {
+        // Un muelle sin rebote sigue a un punto guía que se desliza hasta el destino: así también el arranque es suave.
+        const slide = 1 - Math.exp(-dt * PULL * 0.7)
+        v.lead.yaw += (v.goal.yaw - v.lead.yaw) * slide
+        v.lead.pitch += (v.goal.pitch - v.lead.pitch) * slide
+        v.vy += (PULL * PULL * (v.lead.yaw - v.yaw) - 2 * PULL * v.vy) * dt
+        v.vp += (PULL * PULL * (v.lead.pitch - v.pitch) - 2 * PULL * v.vp) * dt
+      } else if (!v.drag) {
+        // Sin área elegida, vuelve poco a poco al giro automático (o se detiene, si está en pausa).
+        const ease = 1 - Math.exp(-dt * 1.8)
+        v.vy += ((v.paused ? 0 : SPIN) - v.vy) * ease
+        v.vp += ((v.paused ? 0 : (TILT - v.pitch) * 0.9) - v.vp) * ease
+      }
+      if (!v.drag) {
+        v.yaw += v.vy * dt
+        v.pitch = Math.max(-1.3, Math.min(1.3, v.pitch + v.vp * dt))
+      }
+      for (const a of AREAS) {
+        const now = v.light[a.id] ?? 1
+        v.light[a.id] = now + ((v.area && v.area !== a.id ? 0.22 : 1) - now) * (1 - Math.exp(-dt * 3.5))
       }
       draw()
       if (v.visible) frame = requestAnimationFrame(tick)
@@ -125,18 +144,20 @@ export default function SkillSphere() {
     const watch = new IntersectionObserver(([e]) => { v.visible = e.isIntersecting; if (v.visible) start() })
     resize.observe(el); watch.observe(el); start()
     return () => { cancelAnimationFrame(frame); resize.disconnect(); watch.disconnect() }
-  }, [area, language, paused])
+  }, [language])
 
   const choose = (a) => {
     const v = view.current
     if (area === a.id) { setArea(null); v.goal = null; return }
     setArea(a.id)
+    if (!v.goal) v.lead = { yaw: v.yaw, pitch: v.pitch }
     v.goal = { yaw: nearest(v.yaw, -a.at[0] * RAD), pitch: a.at[1] * RAD }
   }
   const down = (e) => {
     e.currentTarget.setPointerCapture(e.pointerId)
-    view.current.goal = null
-    view.current.drag = { x: e.clientX, y: e.clientY }
+    const v = view.current
+    v.goal = null; v.vy = 0; v.vp = 0
+    v.drag = { x: e.clientX, y: e.clientY }
   }
   const move = (e) => {
     const v = view.current
